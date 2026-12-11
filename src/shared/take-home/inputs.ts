@@ -86,7 +86,7 @@ const storedStudentLoan = z.union([
 
 function studentLoanList<T extends z.ZodType<{ readonly plan: StudentLoanPlan }>>(loan: T) {
   return z.array(loan).refine((loans) => new Set(loans.map((l) => l.plan)).size === loans.length, {
-    message: "each student loan plan can only appear once",
+    error: "each student loan plan can only appear once",
   });
 }
 
